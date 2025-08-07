@@ -1,6 +1,10 @@
 <?php
+session_start();
+$mensagem = $_SESSION['mensagem'] ?? NULL;
+$_SESSION['mensagem'] = NULL;
 
-
+$cor = $_SESSION['cor'] ?? NULL;
+$_SESSION['cor'] = NULL;
 
 
 
@@ -42,6 +46,14 @@
 
 
         </form>
+        <div>
+            <?php if (isset($mensagem)) {?>
+                <p class="alert <?= $cor ?> mt-2"><?= $mensagem?></p>
+                
+                <?php } 
+            
+            ?>
+        </div>
 
         <a class="link n-6" aria-current="page" href="./cadastrar.php">Faça o seu cadastro</a>
 

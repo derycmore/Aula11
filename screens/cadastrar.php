@@ -2,6 +2,7 @@
 
 session_start();
 $mensagem = $_SESSION['mensagem'] ?? NULL;
+$_SESSION['mensagem'] = NULL;
 
 ?>
 
@@ -30,6 +31,7 @@ $mensagem = $_SESSION['mensagem'] ?? NULL;
             </div>
 
             <div class="form-floating">
+                
                 <input type="email" class="form-control"
                     placeholder="name@email.com"
                     name="txtEmail"

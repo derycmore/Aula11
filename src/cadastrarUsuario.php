@@ -31,6 +31,7 @@ if ($_SERVER['REQUEST_METHOD']==='POST'){
 
         if ($insert->execute() && $insert->rowCount()>0){
             $_SESSION['mensagem'] = "Cadastrado com Sucesso";
+            $_SESSION['cor'] = 'alert-success';
             header("Location: " . ROOT_PATH . "screens/login.php");
             exit;
         }else{
@@ -39,6 +40,7 @@ if ($_SERVER['REQUEST_METHOD']==='POST'){
 
     } catch (Exception $e) {
         $_SESSION['mensagem'] = "Ocorreu um erro ao cadastrar / Usuário já cadastrado!";
+        $_SESSION['cor'] = 'alert-danger';
         header("Location: " . ROOT_PATH . "screens/cadastrar.php");
         exit;
 
@@ -48,6 +50,7 @@ if ($_SERVER['REQUEST_METHOD']==='POST'){
 
     }else{
         $_SESSION['mensagem'] = 'Obrigatório preencher todos os campos';
+        $_SESSION['cor'] = 'alert-danger';
         header("Location: " . ROOT_PATH . "screens/cadastrar.php");
         exit;
     }
